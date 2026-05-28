@@ -1,0 +1,250 @@
+#include<iostream>
+using namespace std;
+
+
+class Node
+{
+	public:
+		string bus_Number;
+		string name_driver;
+		string destination;
+		string time;
+		Node *next;
+		Node(string b, string n,string d,string t)
+		{
+			bus_Number=b;
+			name_driver=n;
+			destination=d;
+			time=t;
+			next=NULL;
+		}
+};
+
+class Bus
+{
+	private:
+		Node *head;
+		Node *tail;
+	public:
+			string b;
+		string n;
+		string d;
+		string t;
+		Bus()
+		{
+			head=tail=NULL;
+		}
+		
+		void insertion_front()
+		{
+			cout<<"Enter Bus number :";
+			cin>>b;
+			cout<<"Enter Driver Name : ";
+			cin>>n;
+			cout<<"Enter destination : ";
+			cin>>d;
+			cout<<"Enter arrival time : ";
+			cin>>t;
+			Node *newNode=new Node(b,n,d,t);
+			if(head==NULL)
+			{
+				head=tail=newNode;
+				cout<<"\t\t\t\t\tInserted successfully \n";
+					return;
+			}
+			newNode->next=head;
+			head=newNode;
+			
+			cout<<"\t\t\t\t\tInserted successfully \n";
+		}
+		
+		void insert_End()
+		{
+			cout<<"Enter Bus number :";
+			cin>>b;
+			cout<<"Enter Driver Name : ";
+			cin>>n;
+			cout<<"Enter destination : ";
+			cin>>d;
+			cout<<"Enter arrival time : ";
+			cin>>t;
+			Node *newNode=new Node(b,n,d,t);
+			if(head==NULL)
+			{
+				head=tail=newNode;
+				return;
+			}
+			Node *temp=head;
+			while(temp->next!=NULL)
+			{
+				temp=temp->next;
+			}
+			
+			temp->next=newNode;
+			tail=newNode;
+			cout<<"\t\t\t\t\tInserted successfully \n";
+		}
+		
+		void insert_at_Pos()
+		{
+			string key;
+			cout<<"Enter bus number to insert after \n";
+			cin>>key;
+				
+			Node *temp=head;
+		
+			while(temp!=NULL && temp->bus_Number!=key)
+			{
+				temp=temp->next;
+				
+			}
+		
+			if(temp==NULL)
+			{
+				cout<<"Not found!"<<endl;
+				return;
+			}
+		
+				cout<<"Enter Bus number :";
+			cin>>b;
+			cout<<"Enter Driver Name : ";
+			cin>>n;
+			cout<<"Enter destination : ";
+			cin>>d;
+			cout<<"Enter arrival time : ";
+			cin>>t;
+				Node *newNode=new Node(b,n,d,t);
+			newNode->next=temp->next;
+			temp->next=newNode;
+			if(temp==tail)
+			{
+				tail=newNode;
+			}
+			cout<<"\t\t\t\t\tInserted successfully \n";
+		}
+		void delete_bus()
+		{
+			string key;
+			Node *prev=NULL;
+			cout<<"Enter Bus number \n";
+			cin>>key;
+			
+			Node *temp=head;
+			while(temp!=NULL && temp->bus_Number!=key)
+			{
+				prev=temp;
+				temp=temp->next;
+				
+			}
+		if(temp==NULL)
+		{
+			cout<<"Not found \n";
+			return;
+		}
+		if(temp==head)
+		{
+			head=head->next;
+		}
+		else
+		{
+			prev->next=temp->next;
+		}
+		if(temp==tail)
+		{
+			tail=prev;
+		}
+		delete temp;
+		
+		cout<<"Bus deleted \n";
+	}
+		
+	void search()
+	{
+		string key;
+		cout<<"Enter Bus number for search \n";
+		
+		cin>>key;
+		Node *temp=head;
+		while(temp!=NULL && temp->bus_Number!=key)
+		{
+			temp=temp->next;
+		}
+		if(temp==NULL)
+		{
+			cout<<"Not Found!...\n";
+			return;
+		}
+		else
+		{
+			cout<<temp->bus_Number<<"\t"<<temp->destination<<"\t"<<temp->name_driver<<" \t "<<temp->time<<endl;
+		}
+	}
+	
+	void display()
+	{
+		Node *temp=head;
+		if(temp==NULL)
+		{
+			cout<<"Empty Link List \n";
+			return;
+		}
+		
+		while(temp!=NULL)
+		{
+		cout<<temp->bus_Number<<"\t"<<temp->destination<<"\t"<<temp->name_driver<<" \t "<<temp->time<<endl;
+		cout<<"-------------------------------------------------------------------------------------------\n";
+		temp=temp->next;
+		}
+		cout<<endl;
+		}	
+};
+int main()
+{
+	Bus B;
+	int choice;
+	cout<<"\t\t\t\t\tWellcome to Our Bus station \n\n\n";
+	do
+	{
+		cout<<" Enter 1 for insert front \n";
+		cout<<" Enter 2 for insert End \n";
+		cout<<" Enter 3 for insert at any Position \n";
+		cout<<" Enter 4 for delete \n";
+		cout<<" Enter 5 for Search \n";
+		cout<<" Enter 6 for Display all the buses \n";
+		cout<<"Enter 7 for exit \n";
+		cout<<endl;
+		cout<<"Enter Your choice : ";
+		cin>>choice;
+		
+		if(choice==1)
+		{
+			B.insertion_front();
+		}
+		if(choice==2)
+		{
+			B.insert_End();
+		}
+		if(choice==3)
+		{
+			B.insert_at_Pos();
+		}
+		if(choice==4)
+		{
+		B.delete_bus();
+		}
+		if(choice==5)
+		{
+		B.search();
+		}
+		if(choice==6)
+		{
+			B.display();
+		}
+		if(choice==7)
+		{
+			cout<<"\t\t\t\t\tThank You for Using our service \n";
+			return 0;
+		}
+	}while(choice!=7);
+	return 0;
+}
